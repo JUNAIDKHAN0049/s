@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quran Pak — In Loving Memory of Shafique Ahmad Thaheem</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --gold: #b45309;
+      --gold-soft: #fef3c7;
+      --border: #e2e8f0;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --arabic-size: 2rem;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.14);
+      --gold: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.12);
+      --border: #1e293b;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    [data-theme="sepia"] {
+      --bg: #f4ecd8;
+      --surface: #fbf6ea;
+      --surface-alt: #ede1c6;
+      --text: #2c2416;
+      --muted: #6b5a42;
+      --accent: #8b5a2b;
+      --accent-soft: rgba(139, 90, 43, 0.14);
+      --gold: #92400e;
+      --gold-soft: rgba(146, 64, 14, 0.12);
+      --border: #dfd1b4;
+      --shadow: 0 8px 24px rgba(44, 36, 22, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 120px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .dedication-bar {
+      background: linear-gradient(90deg, var(--accent), #0d9488);
+      color: #fff;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    [data-theme="dark"] .dedication-bar { background: linear-gradient(90deg, #0f766e, #115e59); }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { font-weight: 700; font-size: 1.12rem; color: var(--accent); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, select, input[type="search"] {
+      font: inherit;
+      color: var(--text);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      cursor: pointer;
+    }
+    input[type="search"] { cursor: text; min-width: 170px; }
+    button.active, .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    [data-theme="dark"] button.active, [data-theme="dark"] .tab-btn.active { color: #0b1120; }
+    .layout {
+      max-width: 1280px;
+      margin: 18px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .sidebar { position: sticky; top: 76px; display: flex; flex-direction: column; gap: 12px; }
+    .side-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .memorial-card { text-align: center; border-top: 4px solid var(--accent); }
+    .memorial-photo-wrap {
+      width: 124px;
+      height: 124px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--accent);
+      background: var(--surface-alt);
+      display: grid;
+      place-items: center;
+    }
+    .memorial-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
+    .memorial-name { font-weight: 800; font-size: 1.02rem; }
+    .memorial-dates { font-size: 0.78rem; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+    .upload-photo-label { display: inline-block; margin-top: 8px; font-size: 0.74rem; color: var(--accent); cursor: pointer; text-decoration: underline; }
+    .side-title { font-size: 0.9rem; font-weight: 700; color: var(--accent); margin-bottom: 10px; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .stat-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 10px 8px; text-align: center; }
+    .stat-icon { font-size: 1.2rem; display: block; margin-bottom: 2px; }
+    .stat-val { font-weight: 800; font-size: 1rem; }
+    .stat-lbl { font-size: 0.7rem; color: var(--muted); }
+    .dua-shortcut-btn { width: 100%; margin-top: 8px; background: var(--gold-soft); color: var(--gold); border-color: transparent; font-weight: 700; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .status-note { font-size: 0.8rem; color: var(--muted); margin-bottom: 10px; }
+    .continue-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .continue-card p { font-size: 0.88rem; color: var(--muted); }
+    .surah-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+      max-height: 320px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .surah-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .surah-card:hover, .surah-card.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .surah-num {
+      width: 30px; height: 30px; border-radius: 8px; background: var(--accent-soft); color: var(--accent);
+      font-weight: 700; font-size: 0.82rem; display: grid; place-items: center; margin-right: 10px; flex-shrink: 0;
+    }
+    .surah-left { display: flex; align-items: center; min-width: 0; }
+    .surah-name { font-weight: 600; font-size: 0.88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .surah-meta { font-size: 0.72rem; color: var(--muted); }
+    .surah-ar { font-size: 1.18rem; font-family: "Amiri", "Traditional Arabic", serif; margin-left: 6px; }
+    .reader-toolbar {
+      scroll-margin-top: 86px;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px;
+    }
+    .ayah-card {
+      scroll-margin-top: 165px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 12px;
+    }
+    .ayah-card.playing { border-color: var(--accent); background: var(--accent-soft); }
+    .ayah-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
+    .ayah-badge { font-size: 0.8rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 3px 10px; border-radius: 999px; }
+    .ayah-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .icon-btn { padding: 5px 10px; font-size: 0.82rem; }
+    .arabic-text {
+      font-size: var(--arabic-size); line-height: 2.15; text-align: right; direction: rtl;
+      font-family: "Amiri", "Scheherazade New", "Traditional Arabic", serif; margin-bottom: 12px;
+    }
+    .translation-ur {
+      font-size: 1.08rem; direction: rtl; text-align: right; color: var(--text);
+      font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Tahoma", sans-serif; margin-bottom: 8px; line-height: 1.9;
+    }
+    .translation-en { font-size: 0.94rem; color: var(--muted); }
+    .dua-title { font-weight: 700; color: var(--gold); font-size: 1rem; }
+    .empty-state { text-align: center; padding: 28px 16px; background: var(--surface); border: 1px dashed var(--border); border-radius: 14px; color: var(--muted); }
+    .audio-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      background: var(--surface); border-top: 1px solid var(--border); box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08); padding: 10px 16px;
+    }
+    .audio-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr auto 1fr; gap: 12px; align-items: center; }
+    .track-info { min-width: 0; }
+    .track-title { font-weight: 600; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track-sub { font-size: 0.76rem; color: var(--muted); }
+    .audio-controls { display: flex; align-items: center; gap: 8px; justify-content: center; }
+    .play-btn { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; padding: 8px 16px; border-radius: 999px; }
+    [data-theme="dark"] .play-btn { color: #0b1120; }
+    .audio-progress { display: flex; align-items: center; gap: 8px; font-size: 0.76rem; color: var(--muted); }
+    .audio-progress input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .toast {
+      position: fixed; bottom: 92px; right: 16px; background: var(--text); color: var(--surface);
+      padding: 8px 14px; border-radius: 10px; font-size: 0.85rem; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 50;
+    }
+    .toast.show { opacity: 1; }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .sidebar { position: static; } .stat-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 680px) { .audio-inner { grid-template-columns: 1fr; gap: 8px; } .stat-grid { grid-template-columns: repeat(2, 1fr); } .continue-card { flex-direction: column; align-items: flex-start; } }
+  </style>
+</head>
+<body>
+  <div class="dedication-bar">
+    ایصالِ ثواب و صدقہ جاریہ برائے مرحوم <strong>شفیق احمد تھہیم</strong> 
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">Al-Quran Pak</div>
+      <div class="controls">
+        <input type="search" id="searchInput" placeholder="Search Surah or Dua..." />
+        <select id="qariSelect" aria-label="Select Qari">
+          <option value="Alafasy_128kbps">1. Mishary Rashid Alafasy</option>
+          <option value="Abdul_Basit_Murattal_192kbps">2. Abdul Basit (Murattal)</option>
+          <option value="Abdurrahmaan_As-Sudais_192kbps">3. Abdurrahman Al-Sudais</option>
+          <option value="Saood_ash-Shuraym_128kbps">4. Saud Al-Shuraim</option>
+          <option value="Ghamadi_40kbps">5. Saad Al-Ghamdi</option>
+          <option value="MaherAlMuaiqly128kbps">6. Maher Al-Muaiqly</option>
+          <option value="Husary_128kbps">7. Mahmoud Khalil Al-Husary</option>
+          <option value="Minshawy_Murattal_128kbps">8. Siddiq Al-Minshawi</option>
+          <option value="Muhammad_Jibreel_128kbps">9. Muhammad Jibreel</option>
+          <option value="ahmed_ibn_ali_al_ajamy_128kbps">10. Ahmed Al-Ajmy</option>
+        </select>
+        <select id="themeSelect" aria-label="Theme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="sepia">Sepia</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-card memorial-card">
+        <div class="memorial-photo-wrap">
+          <img
+            id="fatherPhoto"
+            src="father.jpg"
+            alt="Shafique Ahmad Thaheem"
+            onerror="this.style.display='none';document.getElementById('photoFallback').style.display='block';"
+          />
+          <span id="photoFallback" style="display:none;font-size:2.2rem;">🤲</span>
+        </div>
+        <div class="memorial-name">Shafique Ahmad Thaheem</div>
+        <div class="memorial-dates">
+          Born: <strong>15-02-1962</strong><br />
+          Passed: <strong>13-10-2026</strong> at <strong>9:55 AM</strong><br />
+          Allah unhein Jannat-ul-Firdous mein aala maqam ata farmaye. Ameen.
+        </div>
+        <label class="upload-photo-label">
+          Temporary Local Preview
+          <input type="file" id="photoInput" accept="image/*" style="display:none;" />
+        </label>
+      </div>
+
+      <div class="side-card">
+        <div class="side-title">Quran Pak Overview</div>
+        <div class="stat-grid">
+          <div class="stat-box"><span class="stat-icon">114</span><div class="stat-val">114</div><div class="stat-lbl">Total Surahs</div></div>
+          <div class="stat-box"><span class="stat-icon">6,236</span><div class="stat-val">6,236</div><div class="stat-lbl">Total Ayahs</div></div>
+          <div class="stat-box"><span class="stat-icon">558</span><div class="stat-val">558</div><div class="stat-lbl">Total Rukoo</div></div>
+          <div class="stat-box"><span class="stat-icon">15</span><div class="stat-val">15</div><div class="stat-lbl">Total Sajday</div></div>
+          <div class="stat-box"><span class="stat-icon">86</span><div class="stat-val">86</div><div class="stat-lbl">Makki Surahs</div></div>
+          <div class="stat-box"><span class="stat-icon">28</span><div class="stat-val">28</div><div class="stat-lbl">Madni Surahs</div></div>
+        </div>
+        <button class="dua-shortcut-btn" id="openDuasBtn">Masnoon Duain (28)</button>
+      </div>
+    </aside>
+
+    <main>
+      <div id="continueReading" class="continue-card" style="display:none;">
+        <div>
+          <strong id="continueTitle">Continue Reading</strong>
+          <p id="continueDesc"></p>
+        </div>
+        <button id="continueBtn" class="active">Resume</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="reader">Complete Quran (114 Surahs)</button>
+        <button class="tab-btn" data-tab="duas">Masnoon Duain (28)</button>
+        <button class="tab-btn" data-tab="bookmarks">Bookmarks (<span id="bookmarkCount">0</span>)</button>
+      </div>
+
+      <div class="status-note" id="statusNote">Ready — Surah list loaded instantly.</div>
+
+      <section id="readerView">
+        <div id="surahGrid" class="surah-grid"></div>
+        <div class="reader-toolbar" id="readerToolbar">
+          <div>
+            <strong id="activeSurahTitle">Surah Al-Fatihah</strong>
+            <div class="surah-meta" id="activeSurahMeta">Meccan • 7 Ayahs</div>
+          </div>
+          <div class="controls">
+            <label style="font-size:0.8rem; color:var(--muted);">
+              Arabic
+              <input type="range" id="fontSlider" min="1.5" max="3" step="0.1" value="2" />
+            </label>
+            <button id="toggleUrdu" class="active">Urdu</button>
+            <button id="toggleEn" class="active">English</button>
+          </div>
+        </div>
+        <div id="ayahContainer"></div>
+      </section>
+
+      <section id="duasView" style="display:none;"><div id="duasContainer"></div></section>
+      <section id="bookmarksView" style="display:none;"><div id="bookmarksContainer"></div></section>
+    </main>
+  </div>
+
+  <div class="audio-bar">
+    <div class="audio-inner">
+      <div class="track-info">
+        <div class="track-title" id="trackTitle">Al-Fatihah — Ayah 1</div>
+        <div class="track-sub" id="trackSub">Mishary Rashid Alafasy</div>
+      </div>
+      <div class="audio-controls">
+        <button id="prevBtn" title="Previous Ayah">Prev</button>
+        <button id="playPauseBtn" class="play-btn">Play</button>
+        <button id="nextBtn" title="Next Ayah">Next</button>
+      </div>
+      <div class="audio-progress">
+        <span id="currentTime">0:00</span>
+        <input type="range" id="seekBar" min="0" max="100" value="0" />
+        <span id="duration">0:00</span>
+      </div>
+    </div>
+    <audio id="audioPlayer" preload="none"></audio>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const QARIS = {
+      Alafasy_128kbps: "Mishary Rashid Alafasy",
+      Abdul_Basit_Murattal_192kbps: "Abdul Basit (Murattal)",
+      "Abdurrahmaan_As-Sudais_192kbps": "Abdurrahman Al-Sudais",
+      "Saood_ash-Shuraym_128kbps": "Saud Al-Shuraim",
+      Ghamadi_40kbps: "Saad Al-Ghamdi",
+      MaherAlMuaiqly128kbps: "Maher Al-Muaiqly",
+      Husary_128kbps: "Mahmoud Khalil Al-Husary",
+      Minshawy_Murattal_128kbps: "Siddiq Al-Minshawi",
+      Muhammad_Jibreel_128kbps: "Muhammad Jibreel",
+      ahmed_ibn_ali_al_ajamy_128kbps: "Ahmed Al-Ajmy"
+    };
+
+    const SURAHS_META = [
+      [1,"Al-Fatihah","الفاتحة","Meccan",7],[2,"Al-Baqarah","البقرة","Medinan",286],[3,"Ali 'Imran","آل عمران","Medinan",200],[4,"An-Nisa","النساء","Medinan",176],[5,"Al-Ma'idah","المائدة","Medinan",120],[6,"Al-An'am","الأنعام","Meccan",165],[7,"Al-A'raf","الأعراف","Meccan",206],[8,"Al-Anfal","الأنفال","Medinan",75],[9,"At-Tawbah","التوبة","Medinan",129],[10,"Yunus","يونس","Meccan",109],
+      [11,"Hud","هود","Meccan",123],[12,"Yusuf","يوسف","Meccan",111],[13,"Ar-Ra'd","الرعد","Medinan",43],[14,"Ibrahim","إبراهيم","Meccan",52],[15,"Al-Hijr","الحجر","Meccan",99],[16,"An-Nahl","النحل","Meccan",128],[17,"Al-Isra","الإسراء","Meccan",111],[18,"Al-Kahf","الكهف","Meccan",110],[19,"Maryam","مريم","Meccan",98],[20,"Taha","طه","Meccan",135],
+      [21,"Al-Anbya","الأنبياء","Meccan",112],[22,"Al-Hajj","الحج","Medinan",78],[23,"Al-Mu'minun","المؤمنون","Meccan",118],[24,"An-Nur","النور","Medinan",64],[25,"Al-Furqan","الفرقان","Meccan",77],[26,"Ash-Shu'ara","الشعراء","Meccan",227],[27,"An-Naml","النمل","Meccan",93],[28,"Al-Qasas","القصص","Meccan",88],[29,"Al-'Ankabut","العنكبوت","Meccan",69],[30,"Ar-Rum","الروم","Meccan",60],
+      [31,"Luqman","لقمان","Meccan",34],[32,"As-Sajdah","السجدة","Meccan",30],[33,"Al-Ahzab","الأحزاب","Medinan",73],[34,"Saba","سبأ","Meccan",54],[35,"Fatir","فاطر","Meccan",45],[36,"Ya-Sin","يس","Meccan",83],[37,"As-Saffat","الصافات","Meccan",182],[38,"Sad","ص","Meccan",88],[39,"Az-Zumar","الزمر","Meccan",75],[40,"Ghafir","غافر","Meccan",85],
+      [41,"Fussilat","فصلت","Meccan",54],[42,"Ash-Shuraa","الشورى","Meccan",53],[43,"Az-Zukhruf","الزخرف","Meccan",89],[44,"Ad-Dukhan","الدخان","Meccan",59],[45,"Al-Jathiyah","الجاثية","Meccan",37],[46,"Al-Ahqaf","الأحقاف","Meccan",35],[47,"Muhammad","محمد","Medinan",38],[48,"Al-Fath","الفتح","Medinan",29],[49,"Al-Hujurat","الحجرات","Medinan",18],[50,"Qaf","ق","Meccan",45],
+      [51,"Adh-Dhariyat","الذاريات","Meccan",60],[52,"At-Tur","الطور","Meccan",49],[53,"An-Najm","النجم","Meccan",62],[54,"Al-Qamar","القمر","Meccan",55],[55,"Ar-Rahman","الرحمن","Medinan",78],[56,"Al-Waqi'ah","الواقعة","Meccan",96],[57,"Al-Hadid","الحديد","Medinan",29],[58,"Al-Mujadila","المجادلة","Medinan",22],[59,"Al-Hashr","الحشر","Medinan",24],[60,"Al-Mumtahanah","الممتحنة","Medinan",13],
+      [61,"As-Saf","الصف","Medinan",14],[62,"Al-Jumu'ah","الجمعة","Medinan",11],[63,"Al-Munafiqun","المنافقون","Medinan",11],[64,"At-Taghabun","التغابن","Medinan",18],[65,"At-Talaq","الطلاق","Medinan",12],[66,"At-Tahrim","التحريم","Medinan",12],[67,"Al-Mulk","الملك","Meccan",30],[68,"Al-Qalam","القلم","Meccan",52],[69,"Al-Haqqah","الحاقة","Meccan",52],[70,"Al-Ma'arij","المعارج","Meccan",44],
+      [71,"Nuh","نوح","Meccan",28],[72,"Al-Jinn","الجن","Meccan",28],[73,"Al-Muzzammil","المزمل","Meccan",20],[74,"Al-Muddaththir","المدثر","Meccan",56],[75,"Al-Qiyamah","القيامة","Meccan",40],[76,"Al-Insan","الإنسان","Medinan",31],[77,"Al-Mursalat","المرسلات","Meccan",50],[78,"An-Naba","النبأ","Meccan",40],[79,"An-Nazi'at","النازعات","Meccan",46],[80,"'Abasa","عبس","Meccan",42],
+      [81,"At-Takwir","التكوير","Meccan",29],[82,"Al-Infitar","الانفطار","Meccan",19],[83,"Al-Mutaffifin","المطففين","Meccan",36],[84,"Al-Inshiqaq","الانشقاق","Meccan",25],[85,"Al-Buruj","البروج","Meccan",22],[86,"At-Tariq","الطارق","Meccan",17],[87,"Al-A'la","الأعلى","Meccan",19],[88,"Al-Ghashiyah","الغاشية","Meccan",26],[89,"Al-Fajr","الفجر","Meccan",30],[90,"Al-Balad","البلد","Meccan",20],
+      [91,"Ash-Shams","الشمس","Meccan",15],[92,"Al-Layl","الليل","Meccan",21],[93,"Ad-Duhaa","الضحى","Meccan",11],[94,"Ash-Sharh","الشرح","Meccan",8],[95,"At-Tin","التين","Meccan",8],[96,"Al-'Alaq","العلق","Meccan",19],[97,"Al-Qadr","القدر","Meccan",5],[98,"Al-Bayyinah","البينة","Medinan",8],[99,"Az-Zalzalah","الزلزلة","Medinan",8],[100,"Al-'Adiyat","العاديات","Meccan",11],
+      [101,"Al-Qari'ah","القارعة","Meccan",11],[102,"At-Takathur","التكاثر","Meccan",8],[103,"Al-'Asr","العصر","Meccan",3],[104,"Al-Humazah","الهمزة","Meccan",9],[105,"Al-Fil","الفيل","Meccan",5],[106,"Quraysh","قريش","Meccan",4],[107,"Al-Ma'un","الماعون","Meccan",7],[108,"Al-Kawthar","الكوثر","Meccan",3],[109,"Al-Kafirun","الكافرون","Meccan",6],[110,"An-Nasr","النصر","Medinan",3],
+      [111,"Al-Masad","المسد","Meccan",5],[112,"Al-Ikhlas","الإخلاص","Meccan",4],[113,"Al-Falaq","الفلق","Meccan",5],[114,"An-Nas","الناس","Meccan",6]
+    ];
+
+    const FALLBACK_FATIHA = [
+      { num: 1, ar: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", ur: "شروع اللہ کے نام سے جو بڑا مہربان نہایت رحم والا ہے۔", en: "In the name of Allah, the Entirely Merciful, the Especially Merciful." },
+      { num: 2, ar: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ", ur: "سب تعریفیں اللہ کے لیے ہیں جو تمام جہانوں کا رب ہے۔", en: "All praise is due to Allah, Lord of the worlds." },
+      { num: 3, ar: "الرَّحْمَٰنِ الرَّحِيمِ", ur: "بڑا مہربان، نہایت رحم والا،", en: "The Entirely Merciful, the Especially Merciful," },
+      { num: 4, ar: "مَالِكِ يَوْمِ الدِّينِ", ur: "جزا کے دن کا مالک۔", en: "Sovereign of the Day of Recompense." },
+      { num: 5, ar: "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", ur: "ہم تیری ہی عبادت کرتے ہیں اور تجھ ہی سے مدد مانگتے ہیں۔", en: "It is You we worship and You we ask for help." },
+      { num: 6, ar: "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ", ur: "ہمیں سیدھا راستہ دکھا۔", en: "Guide us to the straight path." },
+      { num: 7, ar: "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ", ur: "ان لوگوں کا راستہ جن پر تو نے انعام کیا، نہ ان کا جن پر غضب ہوا اور نہ گمراہوں کا۔", en: "The path of those upon whom You have bestowed favor, not of those who have evoked anger or of those who are astray." }
+    ];
+
+    const MASNOON_DUAIN = [
+      { title: "Walidain ke liye Maghfirat ki Dua", ar: "رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا", ur: "اے میرے رب! ان دونوں پر رحم فرما جیسا کہ بچپن میں مجھے پالا پوسا۔", en: "Lord, have mercy upon them as they brought me up when I was small." },
+      { title: "Khana Khane se Pehle", ar: "بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ", ur: "اللہ کے نام اور برکت سے کھانا شروع کرتا ہوں۔", en: "In the name of Allah and with the blessings of Allah." },
+      { title: "Khana Khane ke Baad", ar: "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مِنَ الْمُسْلِمِينَ", ur: "سب تعریفیں اللہ کے لیے جس نے کھلایا، پلایا اور مسلمان بنایا۔", en: "Praise be to Allah who fed us, gave us drink, and made us Muslims." },
+      { title: "Sone se Pehle", ar: "اللَّهُمَّ بِاسْمِكَ أَمُوتُ وَأَحْيَا", ur: "اے اللہ! تیرے نام کے ساتھ سوتا اور جاگتا ہوں۔", en: "O Allah, in Your name I die and I live." },
+      { title: "Neend se Bedar Hone par", ar: "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ", ur: "شکر ہے اس اللہ کا جس نے ہمیں سلانے کے بعد زندہ کیا۔", en: "Praise be to Allah who gave us life after causing us to die." },
+      { title: "Ghar se Nikalne ki Dua", ar: "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ", ur: "اللہ کے نام پر، میں نے اللہ پر بھروسہ کیا۔", en: "In the name of Allah, I place my trust in Allah." },
+      { title: "Ghar mein Dakhil Hone ki Dua", ar: "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ الْمَوْلِجِ وَخَيْرَ الْمَخْرَجِ", ur: "اے اللہ! میں تجھ سے داخل ہونے اور نکلنے کی بھلائی مانگتا ہوں۔", en: "O Allah, I ask You for the best of entering and exiting." },
+      { title: "Masjid mein Dakhil Hone ki Dua", ar: "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ", ur: "اے اللہ! میرے لیے رحمت کے دروازے کھول دے۔", en: "O Allah, open the doors of Your mercy for me." },
+      { title: "Masjid se Nikalne ki Dua", ar: "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ", ur: "اے اللہ! میں تجھ سے تیرا فضل مانگتا ہوں۔", en: "O Allah, I ask You from Your bounty." },
+      { title: "Wuzu se Pehle", ar: "بِسْمِ اللَّهِ الْعَظِيمِ", ur: "بڑے بابرکت اللہ کے نام سے وضو شروع کرتا ہوں۔", en: "In the name of Allah, the Almighty." },
+      { title: "Wuzu ke Baad", ar: "اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ", ur: "اے اللہ! مجھے توبہ کرنے والوں اور پاک رہنے والوں میں شامل کر۔", en: "O Allah, make me among the repentant and purified." },
+      { title: "Ilm mein Izafay ki Dua", ar: "رَبِّ زِدْنِي عِلْمًا", ur: "اے میرے رب! میرے علم میں اضافہ فرما۔", en: "My Lord, increase me in knowledge." },
+      { title: "Hidayat aur Taqwa ki Dua", ar: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى", ur: "اے اللہ! میں تجھ سے ہدایت، تقویٰ، عفت اور بے نیازی مانگتا ہوں۔", en: "O Allah, I ask You for guidance, piety, chastity, and self-sufficiency." },
+      { title: "Aasan Kam ki Dua", ar: "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي", ur: "اے میرے رب! میرا سینہ کھول دے اور میرا کام آسان کر دے۔", en: "My Lord, expand my chest and ease my task." },
+      { title: "Safar ki Dua", ar: "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ", ur: "پاک ہے وہ ذات جس نے اسے ہمارے تابع کیا۔", en: "Glory be to the One who subjected this to us." },
+      { title: "Barish ki Dua", ar: "اللَّهُمَّ صَيِّبًا نَافِعًا", ur: "اے اللہ! نفع بخش بارش عطا فرما۔", en: "O Allah, make it a beneficial downpour." },
+      { title: "Aaine ke Samne ki Dua", ar: "اللَّهُمَّ كَمَا حَسَّنْتَ خَلْقِي فَحَسِّنْ خُلُقِي", ur: "اے اللہ! جیسے تو نے میری صورت اچھی بنائی، اخلاق بھی اچھے کر دے۔", en: "O Allah, as You perfected my form, perfect my character." },
+      { title: "Jharu / Shikayat se Hifazat", ar: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", ur: "اللہ کے کامل کلمات کی پناہ ہر مخلوق کے شر سے۔", en: "I seek refuge in Allah's perfect words from evil." },
+      { title: "Subah o Sham ki Hifazat", ar: "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ", ur: "میرے لیے اللہ کافی ہے، اس کے سوا کوئی معبود نہیں۔", en: "Allah is sufficient for me; there is no deity except Him." },
+      { title: "Sayyid-ul-Istighfar (Short)", ar: "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ وَأَتُوبُ إِلَيْهِ", ur: "میں اللہ سے معافی مانگتا ہوں اور اسی کی طرف رجوع کرتا ہوں۔", en: "I seek forgiveness from Allah and repent to Him." },
+      { title: "Qarz se Nijat ki Dua", ar: "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ", ur: "اے اللہ! حلال رزق سے حرام سے بچا لے۔", en: "O Allah, suffice me with Your lawful provision." },
+      { title: "Gham o Pareshani ki Dua", ar: "لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ", ur: "تیرے سوا کوئی معبود نہیں، میں بے شک ظالموں میں سے ہوں۔", en: "There is no deity except You; glory be to You." },
+      { title: "Duniya o Aakhirat ki Bhalai", ar: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً", ur: "اے رب! ہمیں دنیا اور آخرت میں بھلائی عطا فرما۔", en: "Our Lord, grant us good in this world and the next." },
+      { title: "Sabr aur Thabat ki Dua", ar: "رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا وَثَبِّتْ أَقْدَامَنَا", ur: "اے رب! ہم پر صبر انڈیل دے اور قدم جما دے۔", en: "Our Lord, pour patience upon us and plant our feet firmly." },
+      { title: "Qabristan ki Dua", ar: "السَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ", ur: "اے اہلِ قبور مومنو اور مسلمانو! تم پر سلامتی ہو۔", en: "Peace be upon you, people of the abode." },
+      { title: "Marhoom ke liye Maghfirat", ar: "اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ", ur: "اے اللہ! اسے بخش دے، رحم فرما، عافیت اور معافی عطا کر۔", en: "O Allah, forgive him, have mercy on him, and pardon him." },
+      { title: "Nazar-e-Bad se Hifazat", ar: "مَا شَاءَ اللَّهُ لَا قُوَّةَ إِلَّا بِاللَّهِ", ur: "جو اللہ چاہے، طاقت صرف اللہ ہی سے ہے۔", en: "What Allah wills; there is no power except with Allah." },
+      { title: "Khatam-e-Majlis ki Dua", ar: "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ", ur: "اے اللہ! تیری حمد کے ساتھ پاکی بیان کرتا ہوں۔", en: "Glory be to You, O Allah, and with Your praise." }
+    ];
+
+    const STORAGE = { theme: "quran_th_v4_theme", qari: "quran_th_v4_qari", font: "quran_th_v4_font", bookmarks: "quran_th_v4_bookmarks", lastRead: "quran_th_v4_last_read" };
+    let state = {
+      surahNumber: 1, playingAyah: 1, ayahs: FALLBACK_FATIHA,
+      qari: localStorage.getItem(STORAGE.qari) || "Alafasy_128kbps",
+      showUrdu: true, showEn: true, search: "",
+      bookmarks: JSON.parse(localStorage.getItem(STORAGE.bookmarks) || "[]"),
+      lastRead: JSON.parse(localStorage.getItem(STORAGE.lastRead) || "null")
+    };
+
+    const html = document.documentElement;
+    const themeSelect = document.getElementById("themeSelect");
+    const qariSelect = document.getElementById("qariSelect");
+    const searchInput = document.getElementById("searchInput");
+    const surahGrid = document.getElementById("surahGrid");
+    const readerToolbar = document.getElementById("readerToolbar");
+    const ayahContainer = document.getElementById("ayahContainer");
+    const duasContainer = document.getElementById("duasContainer");
+    const bookmarksContainer = document.getElementById("bookmarksContainer");
+    const bookmarkCount = document.getElementById("bookmarkCount");
+    const activeSurahTitle = document.getElementById("activeSurahTitle");
+    const activeSurahMeta = document.getElementById("activeSurahMeta");
+    const statusNote = document.getElementById("statusNote");
+    const fontSlider = document.getElementById("fontSlider");
+    const toggleUrdu = document.getElementById("toggleUrdu");
+    const toggleEn = document.getElementById("toggleEn");
+    const continueCard = document.getElementById("continueReading");
+    const continueTitle = document.getElementById("continueTitle");
+    const continueDesc = document.getElementById("continueDesc");
+    const continueBtn = document.getElementById("continueBtn");
+    const toastEl = document.getElementById("toast");
+    const fatherPhoto = document.getElementById("fatherPhoto");
+    const photoFallback = document.getElementById("photoFallback");
+    const photoInput = document.getElementById("photoInput");
+    const audio = document.getElementById("audioPlayer");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const seekBar = document.getElementById("seekBar");
+    const currentTimeEl = document.getElementById("currentTime");
+    const durationEl = document.getElementById("duration");
+    const trackTitle = document.getElementById("trackTitle");
+    const trackSub = document.getElementById("trackSub");
+
+    const pad3 = n => String(n).padStart(3, "0");
+    const formatTime = s => !isFinite(s) ? "0:00" : `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
+    const showToast = msg => { toastEl.textContent = msg; toastEl.classList.add("show"); setTimeout(() => toastEl.classList.remove("show"), 2000); };
+    const getMeta = num => SURAHS_META.find(s => s[0] === num) || SURAHS_META[0];
+    const getAudioUrl = (s, a) => `https://everyayah.com/data/${state.qari}/${pad3(s)}${pad3(a)}.mp3`;
+
+    function fetchWithTimeout(url, ms = 6500) {
+      const ctrl = new AbortController();
+      const id = setTimeout(() => ctrl.abort(), ms);
+      return fetch(url, { signal: ctrl.signal }).finally(() => clearTimeout(id));
+    }
+
+    function saveLastRead(num, name, ayah) {
+      state.lastRead = { surahNumber: num, surahName: name, ayahNum: ayah };
+      localStorage.setItem(STORAGE.lastRead, JSON.stringify(state.lastRead));
+      renderContinueCard();
+    }
+
+    function renderContinueCard() {
+      if (!state.lastRead) { continueCard.style.display = "none"; return; }
+      continueCard.style.display = "flex";
+      continueTitle.textContent = `Continue: Surah ${state.lastRead.surahName}`;
+      continueDesc.textContent = `Last read Ayah ${state.lastRead.ayahNum}`;
+    }
+
+    function renderSurahGrid() {
+      const q = state.search.trim().toLowerCase();
+      const list = SURAHS_META.filter(s => !q || s[1].toLowerCase().includes(q) || String(s[0]).includes(q));
+      surahGrid.innerHTML = list.map(s => `
+        <div class="surah-card ${s[0] === state.surahNumber ? "selected" : ""}" data-surah="${s[0]}">
+          <div class="surah-left">
+            <div class="surah-num">${s[0]}</div>
+            <div style="min-width:0;">
+              <div class="surah-name">${s[1]}</div>
+              <div class="surah-meta">${s[3]} • ${s[4]} Ayahs</div>
+            </div>
+          </div>
+          <div class="surah-ar">${s[2]}</div>
+        </div>
+      `).join("");
+      surahGrid.querySelectorAll(".surah-card").forEach(el => el.addEventListener("click", () => loadSurah(Number(el.dataset.surah), 1, true)));
+    }
+
+    function scrollToReader(surahNum, ayahNum) {
+      if (ayahNum > 1) {
+        const target = document.getElementById(`ayah-${surahNum}-${ayahNum}`);
+        if (target) { target.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+      }
+      readerToolbar.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    async function loadSurah(surahNum, targetAyah = 1, shouldScroll = false) {
+      const meta = getMeta(surahNum);
+      state.surahNumber = surahNum;
+      state.playingAyah = targetAyah;
+      activeSurahTitle.textContent = `Surah ${meta[1]} (${meta[2]})`;
+      activeSurahMeta.textContent = `${meta[3]} • ${meta[4]} Ayahs`;
+      trackTitle.textContent = `${meta[1]} — Ayah ${targetAyah}`;
+      trackSub.textContent = QARIS[state.qari];
+      renderSurahGrid();
+      saveLastRead(surahNum, meta[1], targetAyah);
+      if (shouldScroll) scrollToReader(surahNum, targetAyah);
+
+      const cacheKey = `quran_cache_surah_${surahNum}`;
+      const cached = localStorage.getItem(cacheKey);
+      if (cached) {
+        state.ayahs = JSON.parse(cached);
+        statusNote.textContent = `Loaded Surah ${meta[1]} from cache.`;
+        renderAyahs();
+        if (shouldScroll) setTimeout(() => scrollToReader(surahNum, targetAyah), 60);
+        return;
+      }
+
+      statusNote.textContent = `Fetching Surah ${meta[1]}...`;
+      try {
+        const res = await fetchWithTimeout(`https://api.alquran.cloud/v1/surah/${surahNum}/editions/quran-uthmani,ur.jalandhry,en.sahih`, 6500);
+        const json = await res.json();
+        const [ar, ur, en] = json.data;
+        state.ayahs = ar.ayahs.map((a, i) => ({ num: a.numberInSurah, ar: a.text, ur: ur.ayahs[i]?.text || "", en: en.ayahs[i]?.text || "" }));
+        localStorage.setItem(cacheKey, JSON.stringify(state.ayahs));
+        statusNote.textContent = `Loaded Surah ${meta[1]} live.`;
+      } catch {
+        state.ayahs = surahNum === 1 ? FALLBACK_FATIHA : [];
+        statusNote.textContent = `Network slow/offline — tap Surah again to retry.`;
+      }
+      renderAyahs();
+      if (shouldScroll) setTimeout(() => scrollToReader(surahNum, targetAyah), 60);
+    }
+
+    const isBookmarked = (s, a) => state.bookmarks.some(b => b.surahNumber === s && b.ayahNum === a);
+    window.toggleBookmark = (s, a) => {
+      if (isBookmarked(s, a)) {
+        state.bookmarks = state.bookmarks.filter(b => !(b.surahNumber === s && b.ayahNum === a));
+        showToast("Bookmark removed");
+      } else {
+        const item = state.ayahs.find(x => x.num === a);
+        if (!item) return;
+        const meta = getMeta(s);
+        state.bookmarks.unshift({ surahNumber: s, surahName: meta[1], ayahNum: a, ar: item.ar, ur: item.ur, en: item.en });
+        showToast(`Saved ${meta[1]} ${a}`);
+      }
+      localStorage.setItem(STORAGE.bookmarks, JSON.stringify(state.bookmarks));
+      renderAyahs();
+      renderBookmarks();
+    };
+    window.copyText = text => { navigator.clipboard?.writeText(text); showToast("Copied"); };
+
+    function renderAyahs() {
+      if (!state.ayahs.length) {
+        ayahContainer.innerHTML = `<div class="empty-state">Ayahs could not load right now. <button class="icon-btn" onclick="loadSurah(${state.surahNumber}, 1, true)">Retry</button></div>`;
+        return;
+      }
+      ayahContainer.innerHTML = state.ayahs.map(a => {
+        const saved = isBookmarked(state.surahNumber, a.num);
+        const playing = state.playingAyah === a.num;
+        return `
+          <article class="ayah-card ${playing ? "playing" : ""}" id="ayah-${state.surahNumber}-${a.num}">
+            <div class="ayah-top">
+              <span class="ayah-badge">${state.surahNumber}:${a.num}</span>
+              <div class="ayah-actions">
+                <button class="icon-btn" onclick="playSpecific(${state.surahNumber}, ${a.num})">Play</button>
+                <button class="icon-btn ${saved ? "active" : ""}" onclick="toggleBookmark(${state.surahNumber}, ${a.num})">${saved ? "Saved" : "Bookmark"}</button>
+                <button class="icon-btn" onclick="copyText(${JSON.stringify(`${a.ar}\n\n${a.ur}\n\n${a.en}`)})">Copy</button>
+              </div>
+            </div>
+            <div class="arabic-text">${a.ar}</div>
+            ${state.showUrdu ? `<div class="translation-ur">${a.ur}</div>` : ""}
+            ${state.showEn ? `<div class="translation-en">${a.en}</div>` : ""}
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderDuas() {
+      const q = state.search.trim().toLowerCase();
+      const list = MASNOON_DUAIN.filter(d => !q || d.title.toLowerCase().includes(q) || d.ur.includes(q) || d.en.toLowerCase().includes(q));
+      duasContainer.innerHTML = list.map((d, i) => `
+        <article class="ayah-card">
+          <div class="ayah-top">
+            <span class="dua-title">${i + 1}. ${d.title}</span>
+            <button class="icon-btn" onclick="copyText(${JSON.stringify(`${d.ar}\n\n${d.ur}\n\n${d.en}`)})">Copy</button>
+          </div>
+          <div class="arabic-text">${d.ar}</div>
+          <div class="translation-ur">${d.ur}</div>
+          <div class="translation-en">${d.en}</div>
+        </article>
+      `).join("") || `<div class="empty-state">No matching Dua found.</div>`;
+    }
+
+    function renderBookmarks() {
+      bookmarkCount.textContent = state.bookmarks.length;
+      if (!state.bookmarks.length) { bookmarksContainer.innerHTML = `<div class="empty-state">No bookmarks saved yet.</div>`; return; }
+      bookmarksContainer.innerHTML = state.bookmarks.map(b => `
+        <article class="ayah-card">
+          <div class="ayah-top">
+            <span class="ayah-badge">${b.surahName} (${b.surahNumber}:${b.ayahNum})</span>
+            <div class="ayah-actions">
+              <button class="icon-btn" onclick="switchTab('reader');loadSurah(${b.surahNumber}, ${b.ayahNum}, true)">Open</button>
+              <button class="icon-btn" onclick="toggleBookmark(${b.surahNumber}, ${b.ayahNum})">Remove</button>
+            </div>
+          </div>
+          <div class="arabic-text">${b.ar}</div>
+          <div class="translation-ur">${b.ur}</div>
+          <div class="translation-en">${b.en}</div>
+        </article>
+      `).join("");
+    }
+
+    window.playSpecific = (s, a) => {
+      const meta = getMeta(s);
+      state.playingAyah = a;
+      trackTitle.textContent = `${meta[1]} — Ayah ${a}`;
+      trackSub.textContent = QARIS[state.qari];
+      audio.src = getAudioUrl(s, a);
+      saveLastRead(s, meta[1], a);
+      renderAyahs();
+      audio.play().catch(() => showToast("Audio load failed — try another Qari"));
+      scrollToReader(s, a);
+    };
+
+    window.switchTab = tab => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.getElementById("readerView").style.display = tab === "reader" ? "block" : "none";
+      document.getElementById("duasView").style.display = tab === "duas" ? "block" : "none";
+      document.getElementById("bookmarksView").style.display = tab === "bookmarks" ? "block" : "none";
+    };
+
+    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    document.getElementById("openDuasBtn").addEventListener("click", () => switchTab("duas"));
+    themeSelect.addEventListener("change", () => { html.dataset.theme = themeSelect.value; localStorage.setItem(STORAGE.theme, themeSelect.value); });
+    qariSelect.addEventListener("change", () => {
+      state.qari = qariSelect.value; localStorage.setItem(STORAGE.qari, state.qari); trackSub.textContent = QARIS[state.qari];
+      if (!audio.paused) playSpecific(state.surahNumber, state.playingAyah);
+    });
+    fontSlider.addEventListener("input", () => { document.documentElement.style.setProperty("--arabic-size", `${fontSlider.value}rem`); localStorage.setItem(STORAGE.font, fontSlider.value); });
+    toggleUrdu.addEventListener("click", () => { state.showUrdu = !state.showUrdu; toggleUrdu.classList.toggle("active", state.showUrdu); renderAyahs(); });
+    toggleEn.addEventListener("click", () => { state.showEn = !state.showEn; toggleEn.classList.toggle("active", state.showEn); renderAyahs(); });
+    searchInput.addEventListener("input", () => { state.search = searchInput.value; renderSurahGrid(); renderDuas(); });
+    continueBtn.addEventListener("click", () => { if (state.lastRead) { switchTab("reader"); loadSurah(state.lastRead.surahNumber, state.lastRead.ayahNum, true); } });
+    photoInput.addEventListener("change", e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      fatherPhoto.src = URL.createObjectURL(file);
+      fatherPhoto.style.display = "block";
+      photoFallback.style.display = "none";
+      showToast("Preview updated (save as father.jpg in repo for permanent)");
+    });
+    playPauseBtn.addEventListener("click", () => { if (!audio.src) { playSpecific(state.surahNumber, state.playingAyah); return; } audio.paused ? audio.play().catch(() => showToast("Audio load failed")) : audio.pause(); });
+    prevBtn.addEventListener("click", () => { if (state.playingAyah > 1) playSpecific(state.surahNumber, state.playingAyah - 1); });
+    nextBtn.addEventListener("click", () => { if (state.playingAyah < state.ayahs.length) playSpecific(state.surahNumber, state.playingAyah + 1); else showToast("End of Surah"); });
+    audio.addEventListener("play", () => playPauseBtn.textContent = "Pause");
+    audio.addEventListener("pause", () => playPauseBtn.textContent = "Play");
+    audio.addEventListener("ended", () => { if (state.playingAyah < state.ayahs.length) playSpecific(state.surahNumber, state.playingAyah + 1); });
+    audio.addEventListener("timeupdate", () => { if (audio.duration) { seekBar.value = (audio.currentTime / audio.duration) * 100; currentTimeEl.textContent = formatTime(audio.currentTime); durationEl.textContent = formatTime(audio.duration); } });
+    seekBar.addEventListener("input", () => { if (audio.duration) audio.currentTime = (seekBar.value / 100) * audio.duration; });
+
+    const savedTheme = localStorage.getItem(STORAGE.theme) || "light";
+    html.dataset.theme = savedTheme; themeSelect.value = savedTheme; qariSelect.value = state.qari;
+    const savedFont = localStorage.getItem(STORAGE.font);
+    if (savedFont) { fontSlider.value = savedFont; document.documentElement.style.setProperty("--arabic-size", `${savedFont}rem`); }
+
+    renderContinueCard(); renderSurahGrid(); renderAyahs(); renderDuas(); renderBookmarks();
+    loadSurah(state.lastRead?.surahNumber || 1, state.lastRead?.ayahNum || 1, false);
+  </script>
+</body>
+</html>
